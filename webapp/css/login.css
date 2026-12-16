@@ -1,0 +1,58 @@
+/* ============ 登录 / 注册页（参考波奇：白底 + 居中表单卡片 + 橙色主按钮） ============ */
+body { margin: 0; background: #f5f5f5; font-family: "Microsoft YaHei", Arial, sans-serif; }
+
+/* 顶部 logo 条 */
+.lg_top { height: 90px; background: #fff; border-bottom: 1px solid #eee; }
+.lg_logo {
+    display: block; width: 300px; margin: 0 auto; padding-top: 26px;
+    font: bold 28px/34px "Microsoft YaHei", Arial, sans-serif; color: #f65; text-align: center;
+}
+.lg_logo span {
+    display: block; font: 12px/16px Arial, sans-serif; color: #bbb; letter-spacing: 3px;
+}
+.lg_logo:hover { color: #f65; text-decoration: none; }
+
+/* 表单卡片 */
+.lg_box {
+    position: relative; width: 460px; margin: 40px auto 60px; padding: 26px 40px 30px;
+    background: #fff; border: 1px solid #eee;
+}
+.lg_switch { position: absolute; right: 22px; top: 12px; font-size: 13px; color: #999; }
+.lg_switch a { color: #f65; }
+
+/* 页签：当前项橙色下划线 */
+.lg_tabs { margin-bottom: 26px; border-bottom: 1px solid #f0f0f0; }
+.lg_tabs span {
+    display: inline-block; padding: 0 4px 12px;
+    font-size: 18px; color: #333;
+}
+.lg_tabs span.on { color: #f65; border-bottom: 2px solid #f65; }
+
+/* 一行一个字段：左侧标签右对齐，右侧输入框 */
+.lg_row { display: flex; align-items: center; margin-bottom: 20px; }
+.lg_row label { width: 84px; text-align: right; margin-right: 14px; font-size: 14px; color: #666; }
+.lg_row input {
+    flex: 1; height: 40px; padding: 0 12px; font-size: 14px; color: #333;
+    border: 1px solid #ddd; border-radius: 2px; outline: none; box-sizing: border-box;
+}
+.lg_row input:focus { border-color: #f65; box-shadow: 0 0 0 2px #ffece5; }
+.lg_row input::placeholder { color: #bbb; }
+
+/* 错误提示：占住高度，出现时不把按钮挤下去 */
+.lg_err { height: 22px; padding-left: 98px; font-size: 13px; color: #e54; }
+
+.lg_agree { display: block; padding-left: 98px; margin-bottom: 18px; font-size: 12px; color: #999; }
+.lg_agree input { vertical-align: -2px; margin-right: 4px; }
+
+/* 主按钮 */
+.lg_btn {
+    display: block; width: 334px; height: 44px; margin-left: 98px;
+    font: 16px/44px "Microsoft YaHei", Arial, sans-serif; color: #fff;
+    background: #f65; border: 0; border-radius: 2px; cursor: pointer;
+}
+.lg_btn:hover { background: #e54; }
+
+.lg_foot { margin-top: 20px; text-align: center; font-size: 13px; color: #ccc; }
+.lg_foot a { color: #888; }
+.lg_foot a:hover { color: #f65; }
+.lg_foot span { margin: 0 8px; }

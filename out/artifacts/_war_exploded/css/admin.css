@@ -1,0 +1,94 @@
+/* ============ 后台管理（顶部条 + 左菜单 + 右内容） ============ */
+body { margin: 0; background: #f5f6f7; font-family: "Microsoft YaHei", Arial, sans-serif; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: #333; text-decoration: none; }
+a:hover { color: #f65; text-decoration: none; }
+table { border-collapse: collapse; }
+
+.a_top { height: 52px; background: #333; }
+.a_top_in { width: 1190px; margin: 0 auto; height: 52px; }
+.a_logo { float: left; font: bold 18px/52px "Microsoft YaHei", Arial, sans-serif; color: #fff; }
+.a_user { float: right; font: 13px/52px "Microsoft YaHei", Arial, sans-serif; color: #ccc; }
+.a_user a { color: #ffb9a8; margin-left: 12px; }
+
+.a_wrap { display: flex; width: 1190px; margin: 18px auto 40px; align-items: flex-start; }
+.a_side { width: 180px; margin-right: 16px; background: #fff; border: 1px solid #e6e6e6; }
+.a_side h3 {
+    margin: 0; height: 42px; padding-left: 16px;
+    font: 14px/42px "Microsoft YaHei", Arial, sans-serif; color: #fff; background: #f65;
+}
+.a_side li a {
+    display: block; height: 40px; padding-left: 16px;
+    font: 13px/40px "Microsoft YaHei", Arial, sans-serif; color: #555; border-top: 1px solid #f2f2f2;
+}
+.a_side li.on a { color: #f65; font-weight: 700; border-left: 3px solid #f65; padding-left: 13px; background: #fffaf8; }
+
+.a_main { flex: 1; min-width: 0; }
+.a_card { margin-bottom: 16px; background: #fff; border: 1px solid #e6e6e6; }
+.a_card h2 {
+    margin: 0; height: 44px; padding-left: 16px;
+    font: 15px/44px "Microsoft YaHei", Arial, sans-serif; font-weight: normal;
+    color: #f65; border-bottom: 1px solid #eee;
+}
+.a_card .in { padding: 16px; }
+
+/* 统计卡片 */
+.a_stats { display: flex; gap: 16px; margin-bottom: 16px; }
+.a_stat {
+    flex: 1; padding: 18px 20px; background: #fff; border: 1px solid #e6e6e6;
+    font: 13px/20px "Microsoft YaHei", Arial, sans-serif; color: #888;
+}
+.a_stat b { display: block; margin-top: 8px; font: bold 26px/30px Arial, sans-serif; color: #f65; }
+
+/* 表格 */
+.a_table { width: 100%; }
+.a_table th {
+    height: 38px; background: #fafafa; font: 13px/38px "Microsoft YaHei", Arial, sans-serif;
+    font-weight: normal; color: #666; border-bottom: 1px solid #eee; text-align: center;
+}
+.a_table td {
+    padding: 8px 6px; font: 13px/20px "Microsoft YaHei", Arial, sans-serif; color: #555;
+    border-bottom: 1px solid #f5f5f5; text-align: center; vertical-align: middle;
+}
+.a_table th.left { text-align: left; padding-left: 6px; }
+.a_table td.left { text-align: left; }
+.a_table td img { width: 46px; height: 46px; border: 1px solid #eee; }
+.a_table .op a { margin: 0 6px; color: #f65; }
+.a_table .op a.del { color: #999; }
+.a_table .op a:hover { text-decoration: underline; }
+
+/* 表单 */
+.a_form { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.a_form .row { display: flex; align-items: center; width: 49%; margin-bottom: 12px; }
+.a_form .row.wide { width: 100%; }
+.a_form label { width: 76px; text-align: right; margin-right: 10px; font: 13px/30px "Microsoft YaHei", Arial, sans-serif; color: #666; }
+.a_form input[type=text], .a_form select, .a_form textarea {
+    flex: 1; height: 30px; padding: 0 8px; font: 13px/30px "Microsoft YaHei", Arial, sans-serif;
+    color: #333; border: 1px solid #ddd; outline: none; box-sizing: border-box;
+}
+.a_form input[type=file] {
+    flex: 1; font: 13px/30px "Microsoft YaHei", Arial, sans-serif; color: #555;
+}
+.a_form .thumb { width: 46px; height: 46px; margin-left: 10px; border: 1px solid #eee; }
+.a_form textarea { height: 62px; line-height: 20px; padding: 6px 8px; resize: vertical; }
+.a_form input:focus, .a_form select:focus, .a_form textarea:focus { border-color: #f65; }
+.a_form .btns { width: 100%; padding-left: 86px; }
+
+.a_btn {
+    display: inline-block; height: 32px; padding: 0 20px; margin-right: 10px;
+    font: 13px/32px "Microsoft YaHei", Arial, sans-serif; color: #fff; background: #f65;
+    border: 0; cursor: pointer;
+}
+.a_btn:hover { background: #e54; color: #fff; }
+.a_btn.plain { color: #666; background: #f2f2f2; }
+.a_btn.plain:hover { color: #f65; background: #f7f7f7; }
+
+.a_err { margin-bottom: 12px; padding: 8px 12px; font-size: 13px; color: #e54; background: #fff3f0; border: 1px solid #ffd9d1; }
+.a_tip { font: 12px/22px "Microsoft YaHei", Arial, sans-serif; color: #aaa; padding-left: 86px; }
+.a_empty { padding: 40px 0; text-align: center; font-size: 13px; color: #999; }
+
+/* 订单状态 */
+.a_st { display: inline-block; padding: 0 8px; height: 22px; font: 12px/22px "Microsoft YaHei", Arial, sans-serif; }
+.a_st.s0 { color: #e54; background: #fff1ee; }
+.a_st.s1 { color: #2a8; background: #eefaf4; }
+.a_st.s2 { color: #888; background: #f3f3f3; }

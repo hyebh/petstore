@@ -1,0 +1,214 @@
+@charset "utf-8";
+/* ============ 复刻 boqii 尺寸体系：1190 版心 + 定宽 float ============ */
+* { margin: 0; padding: 0; }
+body {
+    margin: 0 auto;
+    min-width: 1190px;
+    font-size: 12px;
+    color: #000;
+    font-family: "Microsoft YaHei", Arial, Helvetica, sans-serif;
+    background: #fff;
+}
+ul, dl, dd, h1, h2, h3, h4, h5, h6, form, p, input { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { border: none; }
+input { outline: 0; }
+a { color: #000; text-decoration: none; }
+a:hover { color: #f65; text-decoration: underline; }
+.left { float: left; }
+.right { float: right; }
+.clear { clear: both; }
+.clearfix:after { content: "."; display: block; height: 0; clear: both; visibility: hidden; }
+.mt10 { margin-top: 10px; }
+.mt20 { margin-top: 20px; }
+
+/* ============ 顶部工具条 ============ */
+#toolbar { background: #f7f7f7; border-bottom: 1px solid #eee; }
+.toolbar_auto { width: 1190px; margin: 0 auto; height: 32px; position: relative; }
+.toolbar_left { float: left; }
+.toolbar_left li { float: left; }
+.toolbar_left li a { display: block; padding: 0 14px; font: 12px/32px "Microsoft YaHei", Arial, sans-serif; color: #666; }
+.toolbar_left li a:hover { color: #f65; text-decoration: none; }
+.toolbar_left li.toolbarColor a { height: 30px; color: #f65; border-bottom: 2px solid #f65; }
+.toolbar_right { float: right; }
+.toolbar_right li { float: left; }
+.toolbar_right li a { display: block; padding: 0 10px; white-space: nowrap; font: 12px/32px "Microsoft YaHei", Arial, sans-serif; color: #666; }
+.toolbar_right li a:hover { color: #f65; text-decoration: none; }
+.toolbar_right li.on a { color: #f65; }
+
+/* ============ 头部：logo 180 + 搜索 590 + 广告 220 ============ */
+.top_auto { width: 1190px; margin: 10px auto 0; height: 88px; position: relative; }
+.logo { float: left; width: 180px; height: 88px; display: flex; align-items: center; }
+.logo img { width: 50px; height: 50px; margin-right: 10px; }
+.logo .lname { display: block; font: 24px/1.15 "Microsoft YaHei", Arial, sans-serif; font-weight: 700; color: #f65; }
+.logo .len { display: block; font: 10px/1.8 Arial, sans-serif; letter-spacing: 3px; color: #bbb; }
+
+.top_search { float: left; width: 592px; margin: 25px 0 0 75px; }
+.search_left { float: left; width: 496px; height: 34px; border: 2px solid #f65; border-right: none; }
+.search_left .search {
+    float: left; width: 476px; height: 34px; padding: 0 10px;
+    border: none; background: none;
+    font: 14px/34px "Microsoft YaHei", Arial, sans-serif; color: #666;
+}
+.search_btn {
+    float: left; width: 92px; height: 38px; border: none; background: #f65;
+    cursor: pointer; font: 18px/34px "Microsoft YaHei", Arial, sans-serif; color: #fff;
+}
+.s_search { position: absolute; left: 255px; top: 70px; color: #666; }
+.s_search a { color: #666; margin-right: 10px; }
+.s_search a:hover { color: #f65; text-decoration: none; }
+
+.top_ad { float: right; width: 220px; height: 60px; margin: 13px 0 0; }
+.top_ad a {
+    display: block; width: 220px; height: 60px; padding: 12px 0 0 16px;
+    background: linear-gradient(135deg, #ff8a76, #f65); color: #fff;
+}
+.top_ad strong { display: block; font: 16px/20px "Microsoft YaHei", Arial, sans-serif; }
+.top_ad span { font: 11px/18px "Microsoft YaHei", Arial, sans-serif; opacity: .92; }
+
+/* ============ 导航：44 高，每项 90 宽 ============ */
+#nav { height: 44px; background: #f65; }
+.nav_auto { width: 1190px; margin: 0 auto; position: relative; }
+.nav { float: left; border-right: 1px solid #e35342; }
+.nav li { float: left; width: 90px; border-left: 1px solid #e35342; position: relative; }
+.nav li p a {
+    display: block; text-align: center; height: 44px; color: #fff;
+    font: 18px/44px "Microsoft YaHei", Arial, sans-serif;
+}
+.nav li p a em {
+    display: inline-block; width: 0; height: 0; margin-left: 5px;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-top: 5px solid #fff; vertical-align: middle;
+}
+.nav li p a:hover { color: #fff; background: #de4e3e; text-decoration: none; }
+.nav li.current { background: #e54; }
+.nav li.menu_list_r { width: auto; }
+.nav li.menu_list_r p a { padding: 0 18px; }
+.wap { position: absolute; top: 0; right: 0; }
+.wap a {
+    display: block; height: 31px; padding: 13px 15px 0;
+    font: 18px/18px "Microsoft YaHei", Arial, sans-serif; color: #fff;
+    border-left: 1px solid #e35342; border-right: 1px solid #e35342;
+}
+.wap a:hover { background: #de4e3e; text-decoration: none; }
+
+/* ============ 全宽轮播 380 高，内容对齐 1190 ============ */
+#banner { position: relative; height: 380px; width: 100%; overflow: hidden; }
+.banner_body { position: absolute; width: 100%; left: 0; top: 0; }
+.banner_list {
+    position: absolute; left: 0; top: 0; width: 100%; height: 380px;
+    opacity: 0; transition: opacity .6s ease;
+    pointer-events: none;          /* 没显示的那层不接收点击，否则永远只能点到最上层 */
+}
+.banner_list.show { opacity: 1; pointer-events: auto; z-index: 2; }
+.banner_list.b1 { background: linear-gradient(100deg, #fff3ee, #ffdbc9); }
+.banner_list.b2 { background: linear-gradient(100deg, #eef5ff, #d3e5ff); }
+.banner_list.b3 { background: linear-gradient(100deg, #eefaf3, #cdeedd); }
+.banner_list dl { position: absolute; left: 50%; top: 100px; width: 440px; margin-left: -575px; }
+.banner_list dl dt { font: 40px/42px "Microsoft YaHei", Arial, sans-serif; color: #2b2320; padding: 0 0 12px; }
+.banner_list dl dd { font: 18px/30px "Microsoft YaHei", Arial, sans-serif; color: #7a6a60; }
+.banner_list dl dd a.bl_btn {
+    display: inline-block; margin-top: 22px; padding: 0 32px;
+    font: 16px/40px "Microsoft YaHei", Arial, sans-serif;
+    background: #f65; color: #fff;
+}
+.banner_list dl dd a.bl_btn:hover { background: #de4e3e; color: #fff; text-decoration: none; }
+.banner_list a.b_img {
+    position: absolute; left: 50%; top: 0; margin-left: 170px;
+    display: block; width: 380px; height: 380px;
+}
+.banner_list a.b_img img { display: block; width: 380px; height: 380px; object-fit: cover; }
+.banner_num { position: absolute; left: 50%; bottom: 30px; margin-left: -575px; z-index: 3; }
+.banner_num span {
+    display: inline-block; width: 28px; height: 28px; margin-right: 8px;
+    border-radius: 14px; background: #fff; color: #666;
+    font: 18px/28px Arial, sans-serif; text-align: center;
+}
+.banner_num span.current { background: #f65; color: #fff; }
+
+/* ============ 楼层容器 ============ */
+.body_auto { width: 1190px; margin: 0 auto; }
+.dog_tit { overflow: hidden; padding: 0 0 10px; }
+.dog_tit .ft_ico { float: left; width: 50px; height: 46px; margin: 0 13px 0 0; border-radius: 25px; object-fit: cover; }
+.dog_tit h2 { float: left; font: 40px/44px "Microsoft YaHei", Arial, sans-serif; color: #f65; font-weight: 400; }
+.dog_body { border: 1px solid #e6e6e6; overflow: hidden; }
+.dog_top { height: 388px; }
+
+/* ---- 左：360×360 轮播 ---- */
+.dog_left { width: 360px; height: 360px; padding: 14px; border-right: 1px solid #e6e6e6; }
+.dog_banner { position: relative; width: 360px; height: 360px; overflow: hidden; }
+.dog_banner a {
+    position: absolute; left: 0; top: 0; display: block;
+    width: 360px; height: 360px; opacity: 0; transition: opacity .6s ease;
+    pointer-events: none;          /* 同理：隐藏的那张图不抢点击 */
+}
+.dog_banner a.show { opacity: 1; pointer-events: auto; z-index: 2; }
+.dog_banner a img { display: block; width: 360px; height: 360px; object-fit: cover; }
+.dog_num { position: absolute; left: 12px; bottom: 12px; height: 20px; z-index: 3; }
+.dog_num span {
+    float: left; width: 10px; height: 10px; margin: 5px 3px 0;
+    border-radius: 5px; background: #fff; opacity: .75;
+}
+.dog_num span.on { background: #f65; opacity: 1; }
+
+/* ---- 右：799 = 4×200（上排） ---- */
+.dog_rig { width: 799px; }
+.dog_r_t { border-bottom: 1px solid #e6e6e6; }
+.dog_r_t_t { padding: 14px 0 2px 10px; }
+.dog_r_t_t a { font: 16px/16px "Microsoft YaHei", Arial, sans-serif; color: #f65; }
+.dog_r_t_c { height: 193px; overflow: hidden; }
+.dog_r_t_c_body { width: 800px; overflow: hidden; padding-bottom: 13px; }
+.dog_r_t_c_body a {
+    float: left; width: 180px; padding: 5px 10px 5px 9px;
+    border-right: 1px solid #e6e6e6; cursor: pointer;
+}
+.dog_r_t_c_body a dl dt { width: 180px; height: 120px; }
+.dog_r_t_c_body a dl dt img { display: block; width: 180px; height: 120px; object-fit: cover; }
+.dog_r_t_c_body a dl dd {
+    padding: 6px 0 0; color: #999; line-height: 20px; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dog_r_t_c_body a dl dd.name { font: 16px/18px "Microsoft YaHei", Arial, sans-serif; color: #333; }
+.dog_r_t_c_body a:hover dl dd.name { color: #f65; }
+
+/* ---- 右：801 = 3×267（下排） ---- */
+.dog_r_b_c { overflow: hidden; }
+.dog_r_b_c_body { width: 801px; overflow: hidden; padding-bottom: 13px; }
+.dog_r_b_c_body a {
+    float: left; width: 236px; padding: 15px 15px 5px;
+    border-right: 1px solid #e6e6e6; cursor: pointer;
+}
+.dog_r_b_c_body a dl { overflow: hidden; }
+.dog_r_b_c_body a dl dt { float: left; width: 90px; height: 90px; margin-right: 12px; }
+.dog_r_b_c_body a dl dt img { display: block; width: 90px; height: 90px; border-radius: 45px; object-fit: cover; }
+.dog_r_b_c_body a dl dd { color: #999; line-height: 20px; }
+.dog_r_b_c_body a dl dd.name { font: 20px/22px "Microsoft YaHei", Arial, sans-serif; color: #333; }
+.dog_r_b_c_body a:hover dl dd.name { color: #f65; }
+
+/* ============ 服务保障条：橙底 90 高，5 列 197 ============ */
+#foot_service { background: #f65; height: 90px; padding: 15px 0; }
+.foot_s_body { width: 990px; margin: 0 auto; overflow: hidden; }
+.foot_s_body dl { float: left; width: 197px; border-right: 1px dashed #ffb3aa; text-align: center; color: #fff; }
+.foot_s_body dl.last { border-right: none; }
+.foot_s_body dl dt {
+    width: 40px; height: 40px; margin: 0 auto; border: 2px solid #fff; border-radius: 22px;
+    font: 18px/40px "Microsoft YaHei", Arial, sans-serif; color: #fff;
+}
+.foot_s_body dl dd.name { padding: 5px 0 2px; font: 16px/20px "Microsoft YaHei", Arial, sans-serif; color: #fff; }
+.foot_s_body dl dd { font: 12px/18px "Microsoft YaHei", Arial, sans-serif; color: #ffe6e1; }
+
+/* ============ 底部 ============ */
+#footer { background: #f3f3f3; padding: 20px 0; border-top: 1px solid #e6e6e6; }
+.footer_auto { width: 990px; margin: 0 auto; text-align: center; }
+.footer_auto p { font: 12px/22px "Microsoft YaHei", Arial, sans-serif; color: #666; }
+.footer_auto p.link a { margin: 0 8px; color: #666; }
+.footer_auto p.link span { color: #ccc; }
+
+/* ============ 右侧固定条 ============ */
+.rightside { position: fixed; right: 10px; bottom: 60px; width: 48px; }
+.rightside a {
+    display: block; width: 48px; height: 48px; margin-top: 1px;
+    background: #f65; color: #fff; text-align: center;
+    font: 12px/48px "Microsoft YaHei", Arial, sans-serif;
+}
+.rightside a:hover { background: #de4e3e; color: #fff; text-decoration: none; }
